@@ -1,0 +1,12 @@
+{
+  "description": "Run ZEBRA, explain zebra.in values on hover and plot ZEBRA.OUT results. No Python required.",
+  "run": "Run ZEBRA",
+  "stop": "Stop ZEBRA",
+  "plot": "Open plots",
+  "trust": "ZEBRA can only be run in a trusted folder; hover help and plots always work.",
+  "cfg.exePath": "Full path to ZEBRA.exe. If empty, it is searched in the input's folder and its parents.",
+  "cfg.language": "Language of hover help, messages and plots. auto follows the VS Code display language (Turkish or English).",
+  "cfg.inlayHints": "Show short labels before the numbers in zebra.in.",
+  "power": "Find power limit (CHFR or fuel temperature)",
+  "cfg.plotTheme": "Plot background: auto follows a dark VS Code theme, light is always white. Saved files are always white."
+}

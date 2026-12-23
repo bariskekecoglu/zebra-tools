@@ -1,0 +1,12 @@
+{
+  "description": "ZEBRA'yı çalıştırır, zebra.in değerlerini hover ile açıklar, ZEBRA.OUT sonuçlarını çizer. Python gerekmez.",
+  "run": "ZEBRA'yı çalıştır",
+  "stop": "ZEBRA'yı durdur",
+  "plot": "Grafikleri aç",
+  "trust": "ZEBRA yalnızca güvenilen klasörde çalıştırılır; hover yardımı ve grafikler her zaman çalışır.",
+  "cfg.exePath": "ZEBRA.exe'nin tam yolu. Boşsa girdinin klasöründe ve üst klasörlerinde aranır.",
+  "cfg.language": "Hover yardımının, iletilerin ve grafiklerin dili. auto, VS Code'un dilini izler (Türkçe ya da İngilizce).",
+  "cfg.inlayHints": "zebra.in içindeki sayıların önünde kısa etiketler gösterir.",
+  "power": "Güç sınırını bul (CHFR ya da yakıt sıcaklığı)",
+  "cfg.plotTheme": "Grafik zemini: auto koyu VS Code temasında koyu olur, light hep beyazdır. Kaydedilen dosyalar her zaman beyaz zeminlidir."
+}

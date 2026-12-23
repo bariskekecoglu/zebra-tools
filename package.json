@@ -1,0 +1,212 @@
+{
+  "name": "zebra-tools",
+  "displayName": "ZEBRA Tools",
+  "description": "%description%",
+  "version": "1.2.4",
+  "publisher": "bariskekecoglu",
+  "license": "SEE LICENSE IN LICENSE",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Visualization",
+    "Linters"
+  ],
+  "keywords": [
+    "ZEBRA",
+    "nuclear",
+    "nuclear engineering",
+    "thermal hydraulics",
+    "CHFR",
+    "DNBR",
+    "fuel rod",
+    "LWR",
+    "plot"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:zebra",
+    "onLanguage:zebra-out"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "%trust%",
+      "restrictedConfigurations": [
+        "zebra.exePath"
+      ]
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "zebra",
+        "aliases": [
+          "ZEBRA"
+        ],
+        "filenamePatterns": [
+          "*zebra*.in"
+        ]
+      },
+      {
+        "id": "zebra-out",
+        "aliases": [
+          "ZEBRA Output"
+        ],
+        "filenamePatterns": [
+          "*zebra*.out"
+        ],
+        "firstLine": "^WARNING, WARNING, ALL PATHS OF THE CHF ALGORITHM"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zebra.run",
+        "category": "ZEBRA",
+        "title": "%run%",
+        "icon": {
+          "light": "media/run-light.svg",
+          "dark": "media/run-dark.svg"
+        }
+      },
+      {
+        "command": "zebra.stop",
+        "category": "ZEBRA",
+        "title": "%stop%",
+        "icon": {
+          "light": "media/stop-light.svg",
+          "dark": "media/stop-dark.svg"
+        }
+      },
+      {
+        "command": "zebra.plot",
+        "category": "ZEBRA",
+        "title": "%plot%",
+        "icon": {
+          "light": "media/plot-light.svg",
+          "dark": "media/plot-dark.svg"
+        }
+      },
+      {
+        "command": "zebra.power",
+        "category": "ZEBRA",
+        "title": "%power%"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zebra.run",
+          "when": "resourceLangId == zebra && !zebra.running",
+          "group": "navigation@1"
+        },
+        {
+          "command": "zebra.stop",
+          "when": "resourceLangId == zebra && zebra.running",
+          "group": "navigation@1"
+        },
+        {
+          "command": "zebra.plot",
+          "when": "resourceLangId == zebra || resourceLangId == zebra-out",
+          "group": "navigation@2"
+        },
+        {
+          "command": "zebra.power",
+          "when": "resourceLangId == zebra && !zebra.running",
+          "group": "zebra@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zebra.plot",
+          "when": "resourceLangId == zebra || resourceExtname =~ /^\\.out$/i",
+          "group": "navigation@100"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zebra.run",
+          "when": "editorLangId == zebra && !zebra.running"
+        },
+        {
+          "command": "zebra.stop",
+          "when": "zebra.running"
+        },
+        {
+          "command": "zebra.power",
+          "when": "editorLangId == zebra && !zebra.running"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "zebra.power",
+          "when": "editorLangId == zebra && !zebra.running",
+          "group": "zebra@1"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "zebra.run",
+        "key": "ctrl+alt+r",
+        "when": "editorLangId == zebra && !zebra.running"
+      },
+      {
+        "command": "zebra.stop",
+        "key": "ctrl+alt+shift+r",
+        "when": "zebra.running"
+      },
+      {
+        "command": "zebra.plot",
+        "key": "ctrl+alt+p",
+        "when": "editorLangId == zebra || editorLangId == zebra-out"
+      }
+    ],
+    "configuration": {
+      "title": "ZEBRA",
+      "properties": {
+        "zebra.exePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "description": "%cfg.exePath%"
+        },
+        "zebra.language": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "tr",
+            "en"
+          ],
+          "default": "auto",
+          "description": "%cfg.language%"
+        },
+        "zebra.inlayHints": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.inlayHints%"
+        },
+        "zebra.plotTheme": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "light"
+          ],
+          "default": "auto",
+          "description": "%cfg.plotTheme%"
+        }
+      }
+    }
+  },
+  "pricing": "Free",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bariskekecoglu/zebra-tools.git"
+  }
+}

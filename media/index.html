@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src {{source}}; script-src {{source}};">
+<link rel="stylesheet" href="{{base}}/plot.css">
+</head>
+<body>
+<div class="bar">
+  <button id="open"></button><button id="reload"></button><button id="compare"></button><button id="uncompare"></button><button id="previous"></button>
+  <button id="csv"></button><button id="png">PNG</button><button id="pdf">PDF</button><button id="svg">SVG</button>
+  <button id="summary"></button>
+  <label><span id="langText"></span> <select id="lang"><option value="tr">Türkçe</option><option value="en">English</option></select></label>
+</div>
+<div class="bar">
+  <label><span id="graphText"></span> <select id="show"></select></label>
+  <label><span id="unitsText"></span> <select id="system"></select></label>
+  <label><span id="limitText"></span> <input type="text" id="limit" size="12"> <span id="limitUnit"></span></label>
+  <label><input type="checkbox" id="delta"> <span id="deltaText"></span></label>
+  <label><input type="checkbox" id="zones"> <span id="zonesText"></span></label>
+  <button id="home"></button>
+</div>
+<div id="report" role="status" hidden></div>
+<div id="plot"></div>
+<div id="tip" hidden></div><div id="dot" hidden></div><div id="zoom" hidden></div>
+<dialog id="table" aria-labelledby="tableTitle">
+  <h2 id="tableTitle"></h2>
+  <div class="scroll"><table><thead></thead><tbody></tbody></table></div>
+  <button id="tableCsv"></button> <button id="tableCopy"></button> <button id="tableClose"></button>
+</dialog>
+<script src="{{base}}/core.js"></script>
+<script src="{{base}}/scene.js"></script>
+<script src="{{base}}/export.js"></script>
+<script src="{{base}}/plot.js"></script>
+</body>
+</html>

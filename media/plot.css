@@ -1,0 +1,28 @@
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; box-sizing: border-box; padding: 6px 10px 10px; overflow: hidden;
+  color: var(--vscode-foreground); font-family: var(--vscode-font-family); font-size: var(--vscode-font-size, 13px); }
+.bar { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 3px 0; }
+label { display: inline-flex; align-items: center; gap: 4px; }
+button, select, input[type=text] { font: inherit; padding: 3px 8px; border-radius: 2px; border: 1px solid var(--vscode-dropdown-border, #8888); }
+button { color: var(--vscode-button-secondaryForeground); background: var(--vscode-button-secondaryBackground); cursor: pointer; }
+button:hover:enabled { background: var(--vscode-button-secondaryHoverBackground); }
+select { color: var(--vscode-dropdown-foreground); background: var(--vscode-dropdown-background); max-width: 340px; }
+input[type=text] { color: var(--vscode-input-foreground); background: var(--vscode-input-background); }
+:disabled { opacity: 0.45; cursor: default; }
+:focus-visible { outline: 1px solid var(--vscode-focusBorder, #2a78d6); outline-offset: 1px; }
+#plot { flex: 1; min-height: 0; margin-top: 6px; overflow: hidden; cursor: crosshair; user-select: none; }
+#plot svg { display: block; }
+#plot [data-key] { cursor: pointer; }
+#tip { position: fixed; max-width: 420px; padding: 5px 8px; white-space: pre-line; pointer-events: none; font-size: 12px;
+  color: var(--vscode-editorHoverWidget-foreground, #222); background: var(--vscode-editorHoverWidget-background, #fff); border: 1px solid var(--vscode-editorHoverWidget-border, #555); border-radius: 4px; }
+#dot { position: fixed; width: 9px; height: 9px; margin: -6px; border: 1.5px solid #222; border-radius: 50%; box-shadow: 0 0 0 1.5px #fff; pointer-events: none; }
+#zoom { position: fixed; border: 1px dashed #2a78d6; background: #2a78d622; pointer-events: none; }
+dialog { color: var(--vscode-foreground); background: var(--vscode-editor-background, #fff); border: 1px solid var(--vscode-focusBorder, #888); }
+dialog::backdrop { background: #0006; }
+h2 { margin: 0 0 8px; font-size: 1.1em; }
+.scroll { max-height: 65vh; overflow: auto; margin-bottom: 8px; user-select: text; }
+table { border-collapse: collapse; }
+th, td { padding: 3px 10px; text-align: left; border-bottom: 1px solid #8884; }
+th:nth-child(n+3), td:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums; }
+#report { padding: 3px 0; white-space: pre-line; max-height: 5.5em; overflow: auto; }
+#report.over { color: var(--vscode-errorForeground, #c43c5e); }
